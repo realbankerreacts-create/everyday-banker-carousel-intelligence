@@ -61,7 +61,7 @@ class FakeSessionStore:
 def test_orchestrator_runs_smoke(tmp_path: Path) -> None:
     settings = AppSettings(
         gemini_api_key='key',
-        gemini_model='gemini-1.5-flash',
+        gemini_model='gemini-3.8-flash',
         target_account='target',
         base_dir=tmp_path,
         results_root=tmp_path / 'results',

@@ -26,3 +26,11 @@ The dependency direction is intentionally inward:
 - domain depends on nothing outside the standard library
 
 This helps preserve testability and avoids circular imports.
+
+## Gemini transport
+
+The organizer uses the Google Gen AI SDK with a per-key client. The existing
+inline, Files API and batch-synthesis paths remain available. The default image
+and structured-output model is [Gemini 3.8 Flash](https://aistudio.google.com/docs/models/gemini-3.8-flash).
+Account and API key placeholders from older sample files are treated as unset.
+The organizer's legacy `run` still requires a target and Gemini credentials.

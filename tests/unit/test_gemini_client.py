@@ -1,4 +1,5 @@
 from pathlib import Path
+from types import SimpleNamespace
 
 from PIL import Image
 
@@ -23,8 +24,10 @@ class FakeModel:
             ]
         )
 
-    def generate_content(self, content, generation_config=None):
-        self.calls.append((content, generation_config))
+    def generate_content(self, *, model, contents, config):
+        assert model == "gemini-3.8-flash"
+        assert config.response_mime_type == "application/json"
+        self.calls.append((contents, config))
         response_text = self._responses.pop(0)
         return FakeResponse(response_text)
 
@@ -54,8 +57,7 @@ def test_gemini_client_returns_analysis(tmp_path: Path) -> None:
     fake_model = FakeModel()
     client = GeminiClient(
         api_key='key',
-        model_factory=lambda _: fake_model,
-        configure_fn=lambda api_key: None,
+        client_factory=lambda _: SimpleNamespace(models=fake_model),
     )
     result = client.analyze([image_path], caption='caption')
     assert result.title == 'Example Title'
@@ -70,8 +72,7 @@ def test_gemini_client_uses_files_api_when_inline_payload_is_too_large(tmp_path:
     tracking_files = TrackingFilesApiClient()
     client = GeminiClient(
         api_key='key',
-        model_factory=lambda _: fake_model,
-        configure_fn=lambda api_key: None,
+        client_factory=lambda _: SimpleNamespace(models=fake_model),
         inline_max_bytes=32,
         use_files_api=True,
         use_batch_fallback=False,
@@ -105,12 +106,11 @@ def test_gemini_client_falls_back_to_batch_synthesis_when_files_api_fails(tmp_pa
 
     client = GeminiClient(
         api_key='key',
-        model_factory=lambda _: fake_model,
-        configure_fn=lambda api_key: None,
+        client_factory=lambda _: SimpleNamespace(models=fake_model),
         inline_max_bytes=120,
         use_files_api=True,
         use_batch_fallback=True,
-        files_api_client=RaisingFilesApiClient(),
+        files_api_client=RaisingFilesApiClient(files=None),
     )
 
     result = client.analyze([image_one, image_two], caption='caption')

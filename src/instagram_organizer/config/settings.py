@@ -14,6 +14,17 @@ from typing import Mapping
 
 from dotenv import dotenv_values
 
+DEFAULT_GEMINI_MODEL = 'gemini-3.8-flash'
+PLACEHOLDERS = {
+    'GEMINI_API_KEY': {'your_gemini_api_key_here'},
+    'TARGET_ACCOUNT': {'target_instagram_account'},
+}
+
+
+def setting_value(data: Mapping[str, str], name: str) -> str:
+    value = data.get(name, '').strip()
+    return '' if value.casefold() in PLACEHOLDERS.get(name, ()) else value
+
 
 def resolve_relative_to_base(base_dir: Path, raw_path: str) -> Path:
     """Resolve a path string relative to ``base_dir`` unless already absolute.
@@ -122,8 +133,8 @@ class AppSettings:
         """
 
         data = cls.merge_sources(env_file=env_file, overrides=overrides)
-        gemini_api_key = data.get('GEMINI_API_KEY', '').strip()
-        target_account = data.get('TARGET_ACCOUNT', '').strip()
+        gemini_api_key = setting_value(data, 'GEMINI_API_KEY')
+        target_account = setting_value(data, 'TARGET_ACCOUNT')
         if strict and (not gemini_api_key or not target_account):
             raise ValueError('GEMINI_API_KEY and TARGET_ACCOUNT are required.')
 
@@ -146,7 +157,7 @@ class AppSettings:
 
         return cls(
             gemini_api_key=gemini_api_key,
-            gemini_model=data.get('GEMINI_MODEL', 'gemini-1.5-flash').strip() or 'gemini-1.5-flash',
+            gemini_model=setting_value(data, 'GEMINI_MODEL') or DEFAULT_GEMINI_MODEL,
             target_account=target_account,
             base_dir=base_dir,
             results_root=results_root,
@@ -235,10 +246,7 @@ class AppSettings:
         """
 
         api_key = self.gemini_api_key
-        if len(api_key) <= 8:
-            redacted_key = '*' * len(api_key)
-        else:
-            redacted_key = f"{api_key[:4]}...{api_key[-4:]}"
+        redacted_key = '[redacted]' if api_key else ''
 
         return {
             'gemini_api_key': redacted_key,

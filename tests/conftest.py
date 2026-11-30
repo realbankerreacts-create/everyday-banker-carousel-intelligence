@@ -15,7 +15,7 @@ def sample_settings(tmp_path: Path) -> AppSettings:
     results_root = base_dir / "results"
     return AppSettings(
         gemini_api_key="test-key",
-        gemini_model="gemini-1.5-flash",
+        gemini_model="gemini-3.8-flash",
         target_account="target-account",
         base_dir=base_dir,
         results_root=results_root,

@@ -154,7 +154,7 @@ These are required for the `run` command:
 
 These are the current settings directly consumed by the final application build:
 
-- `GEMINI_MODEL` - defaults to `gemini-1.5-flash`
+- `GEMINI_MODEL` - defaults to `gemini-3.8-flash`
 - `BASE_DIR` - project root used to resolve runtime paths, defaults to `.`
 - `RESULTS_DIR` - runtime output root relative to `BASE_DIR`, defaults to `results`
 - `IG_USERNAME` - Instagram username for loading a saved session
@@ -296,7 +296,7 @@ instagram-organizer \
   --env-file .env \
   --base-dir ./output \
   --target-account some_account \
-  --gemini-model gemini-1.5-flash \
+  --gemini-model gemini-3.8-flash \
   --max-ai-images 10 \
   --log-level INFO \
   run
