@@ -138,3 +138,21 @@ def test_build_inline_batches_preserves_order(tmp_path: Path) -> None:
     assert plan.batch_count == 2
     assert plan.batches[0] == (first, second)
     assert plan.batches[1] == (third,)
+
+
+def test_files_api_cleans_up_partial_upload(tmp_path):
+    import pytest
+
+    from instagram_organizer.domain.exceptions import AnalysisError
+
+    deleted = []
+
+    def upload(*, file):
+        if file.name == "missing.jpg":
+            raise OSError("upload interrupted")
+        return SimpleNamespace(name="files/first")
+
+    files = SimpleNamespace(upload=upload, delete=lambda *, name: deleted.append(name))
+    with pytest.raises(AnalysisError, match="upload failed"):
+        GeminiFilesApiClient(files).upload_paths([tmp_path / "first.jpg", tmp_path / "missing.jpg"])
+    assert deleted == ["files/first"]

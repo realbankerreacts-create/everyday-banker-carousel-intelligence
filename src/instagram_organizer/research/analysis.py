@@ -103,11 +103,14 @@ def get_selection(db: sqlite3.Connection) -> list[dict]:
         raise ValueError("Run score on the current dataset before analyzing")
     scores = [row for row in records(db, "scores") if row["selection"]]
     posts = {row["post_id"]: row for row in records(db, "posts")}
-    scores.sort(key=lambda row: (-row["cos"], row["post_id"]))
+    winners = sorted(
+        (row for row in scores if row["selection"] == "winner"),
+        key=lambda row: (row["matched_post_id"] is None, -row["cos"], row["post_id"]),
+    )
     # Schedule a matched control immediately after its winner to preserve usable pairs
     # when the budget ends partway through a run.
     pair_order = []
-    for winner in (row for row in scores if row["selection"] == "winner"):
+    for winner in winners:
         pair_order.append(posts[winner["post_id"]])
         if winner["matched_post_id"]:
             pair_order.append(posts[winner["matched_post_id"]])

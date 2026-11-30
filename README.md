@@ -108,10 +108,18 @@ More detail is available in:
 - `docs/recovery.md`
 - `docs/testing.md`
 
+## Everyday Banker carousel intelligence
+
+The `carousel-intelligence` CLI imports authorized carousel data, calculates
+creator-relative outlier scores, and exports source-linked creative research
+and Everyday Banker templates. Import, scoring and export work without a
+Gemini API key. See the [research operations guide](docs/carousel-intelligence.md)
+for setup, source requirements, scoring, budget controls and export formats.
+
 ## Requirements
 
 - Python 3.11 or newer
-- A Gemini API key
+- A Gemini API key for organizer `run` or live research analysis
 - Optional Instagram login session for more reliable access to rate-sensitive flows, managed directly by the project CLI
 
 ## Installation

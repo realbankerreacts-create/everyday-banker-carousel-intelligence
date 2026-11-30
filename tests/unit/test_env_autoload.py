@@ -57,6 +57,7 @@ def test_legacy_sample_placeholders_are_unset(tmp_path, monkeypatch):
     env_file = tmp_path / 'example.env'
     env_file.write_text(
         'GEMINI_API_KEY=your_gemini_api_key_here\nTARGET_ACCOUNT=target_instagram_account\n'
+        'GEMINI_MODEL=gemini-1.5-flash\n'
     )
     settings = AppSettings.from_sources(env_file=env_file, strict=False)
     assert settings.gemini_api_key == settings.target_account == ''

@@ -133,3 +133,30 @@ def test_creator_cohorts_and_matched_controls(tmp_path, manifest):
 )
 def test_classification_boundaries(cos, label):
     assert classification(Fraction(cos)) == label
+
+
+def test_winner_cap_and_age_matching(tmp_path, manifest):
+    root = tmp_path / "out"
+    rows = [post(i, 100, published_at="2026-09-30T12:00:00Z") for i in range(1, 9)] + [
+        post(i, 100 * i, published_at="2026-09-03T12:00:00Z") for i in range(9, 15)
+    ]
+    import_manifest(root, manifest(rows), {"moneywithkatie"}, AS_OF)
+    with database(root, readonly=True) as db:
+        ranked = rank_posts(records(db, "posts"), AS_OF, 5)
+    winners = [row for row in ranked if row["selection"] == "winner"]
+    assert [row["post_id"] for row in winners] == ["14", "13", "12", "11", "10"]
+    assert all(row["flags"] == ["no_matched_ordinary"] for row in winners)
+    assert not any(row["selection"] == "ordinary" for row in ranked)
+
+
+def test_combines_all_available_metrics_and_rejects_conflicting_snapshots(tmp_path, manifest):
+    root = tmp_path / "out"
+    item = post(1, 10, metrics={"likes": 10, "comments": 2, "shares": 3, "saves": 0, "reposts": 5})
+    assert import_manifest(root, manifest([item]), {"moneywithkatie"}, AS_OF)["imported"] == 1
+    changed = {**item, "caption": "Different caption at the same snapshot timestamp"}
+    result = import_manifest(root, manifest([changed]), {"moneywithkatie"}, AS_OF)
+    assert "Conflicting observations" in result["errors"][0]["error"]
+    with database(root, readonly=True) as db:
+        (record,) = records(db, "posts")
+    assert record["observable_engagement"] == 20
+    assert record["engagement_scope"] == "total"
