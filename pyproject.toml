@@ -28,6 +28,7 @@ dev = [
 
 [project.scripts]
 instagram-organizer = "instagram_organizer.cli.main:main"
+carousel-intelligence = "instagram_organizer.research.cli:main"
 
 [tool.setuptools]
 package-dir = {"" = "src"}

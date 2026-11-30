@@ -29,3 +29,12 @@ build_summary.json
 .DS_Store
 .idea/
 .vscode/
+
+# Local research, credentials, and portable session state
+.env.*
+!.env.example
+.ig_session*
+*.session
+*.session-*
+session-*
+intelligence.sqlite3*
