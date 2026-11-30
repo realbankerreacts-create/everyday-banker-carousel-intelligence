@@ -12,7 +12,7 @@ from instagram_organizer.infrastructure.persistence.run_state_repository import 
 def build_settings(tmp_path: Path) -> AppSettings:
     return AppSettings(
         gemini_api_key='secret-key-value',
-        gemini_model='gemini-1.5-flash',
+        gemini_model='gemini-3.8-flash',
         target_account='target',
         base_dir=tmp_path,
         results_root=tmp_path / 'results',

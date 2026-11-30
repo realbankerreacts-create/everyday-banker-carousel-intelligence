@@ -1,0 +1,29 @@
+{
+  "accounts": [
+    {
+      "name": "Money with Katie",
+      "handle": "moneywithkatie",
+      "verification_url": "https://podcast.moneywithkatie.com/contact/"
+    },
+    {
+      "name": "The Financial Diet",
+      "handle": "thefinancialdiet",
+      "verification_url": "https://thefinancialdiet.com/"
+    },
+    {
+      "name": "Her First $100K",
+      "handle": "herfirst100k",
+      "verification_url": "https://herfirst100k.com/financial-feminist-show-notes/136-investing-saving-and-spending-ask-tori-anything/"
+    },
+    {
+      "name": "Ramit Sethi",
+      "handle": "ramit",
+      "verification_url": "https://www.iwillteachyoutoberich.com/how-to-plan-a-vacation/"
+    },
+    {
+      "name": "Salary Transparent Street",
+      "handle": "salarytransparentstreet",
+      "verification_url": "https://linktr.ee/salarytransparentstreet"
+    }
+  ]
+}

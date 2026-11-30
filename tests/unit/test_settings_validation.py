@@ -7,7 +7,7 @@ from instagram_organizer.config.validation import validate_settings
 def build_settings(tmp_path: Path) -> AppSettings:
     return AppSettings(
         gemini_api_key='secret-key-value',
-        gemini_model='gemini-1.5-flash',
+        gemini_model='gemini-3.8-flash',
         target_account='target',
         base_dir=tmp_path,
         results_root=tmp_path / 'results',
@@ -27,7 +27,7 @@ def build_settings(tmp_path: Path) -> AppSettings:
 def test_settings_redacted_dict_hides_api_key(tmp_path: Path) -> None:
     settings = build_settings(tmp_path)
     payload = settings.to_redacted_dict()
-    assert payload['gemini_api_key'].startswith('secr...')
+    assert payload['gemini_api_key'] == '[redacted]'
     assert 'secret-key-value' not in str(payload)
 
 

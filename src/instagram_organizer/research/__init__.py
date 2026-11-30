@@ -1,0 +1,1 @@
+"""Independent carousel research stages."""

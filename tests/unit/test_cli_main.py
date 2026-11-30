@@ -11,7 +11,7 @@ from instagram_organizer.config.settings import AppSettings, LoggingSettings
 def _build_settings(tmp_path):
     return AppSettings(
         gemini_api_key='key',
-        gemini_model='gemini-1.5-flash',
+        gemini_model='gemini-3.8-flash',
         target_account='acct',
         base_dir=tmp_path,
         results_root=tmp_path / 'results',

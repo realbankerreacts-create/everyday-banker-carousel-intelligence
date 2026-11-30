@@ -108,10 +108,18 @@ More detail is available in:
 - `docs/recovery.md`
 - `docs/testing.md`
 
+## Everyday Banker carousel intelligence
+
+The `carousel-intelligence` CLI imports authorized carousel data, calculates
+creator-relative outlier scores, and exports source-linked creative research
+and Everyday Banker templates. Import, scoring and export work without a
+Gemini API key. See the [research operations guide](docs/carousel-intelligence.md)
+for setup, source requirements, scoring, budget controls and export formats.
+
 ## Requirements
 
 - Python 3.11 or newer
-- A Gemini API key
+- A Gemini API key for organizer `run` or live research analysis
 - Optional Instagram login session for more reliable access to rate-sensitive flows, managed directly by the project CLI
 
 ## Installation
@@ -154,7 +162,7 @@ These are required for the `run` command:
 
 These are the current settings directly consumed by the final application build:
 
-- `GEMINI_MODEL` - defaults to `gemini-1.5-flash`
+- `GEMINI_MODEL` - defaults to `gemini-3.8-flash`
 - `BASE_DIR` - project root used to resolve runtime paths, defaults to `.`
 - `RESULTS_DIR` - runtime output root relative to `BASE_DIR`, defaults to `results`
 - `IG_USERNAME` - Instagram username for loading a saved session
@@ -296,7 +304,7 @@ instagram-organizer \
   --env-file .env \
   --base-dir ./output \
   --target-account some_account \
-  --gemini-model gemini-1.5-flash \
+  --gemini-model gemini-3.8-flash \
   --max-ai-images 10 \
   --log-level INFO \
   run
