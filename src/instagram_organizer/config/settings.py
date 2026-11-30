@@ -26,6 +26,11 @@ def setting_value(data: Mapping[str, str], name: str) -> str:
     return '' if value.casefold() in PLACEHOLDERS.get(name, ()) else value
 
 
+def resolve_gemini_model(value: str) -> str:
+    model = value.strip()
+    return DEFAULT_GEMINI_MODEL if model in {'', 'gemini-1.5-flash'} else model
+
+
 def resolve_relative_to_base(base_dir: Path, raw_path: str) -> Path:
     """Resolve a path string relative to ``base_dir`` unless already absolute.
 
@@ -157,7 +162,7 @@ class AppSettings:
 
         return cls(
             gemini_api_key=gemini_api_key,
-            gemini_model=setting_value(data, 'GEMINI_MODEL') or DEFAULT_GEMINI_MODEL,
+            gemini_model=resolve_gemini_model(setting_value(data, 'GEMINI_MODEL')),
             target_account=target_account,
             base_dir=base_dir,
             results_root=results_root,

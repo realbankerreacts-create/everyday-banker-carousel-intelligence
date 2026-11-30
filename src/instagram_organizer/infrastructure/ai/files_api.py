@@ -1,8 +1,9 @@
 """Google Gen AI Files API uploads and best-effort cleanup."""
 
+from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Sequence
+from typing import Any
 
 from instagram_organizer.domain.exceptions import AnalysisError
 

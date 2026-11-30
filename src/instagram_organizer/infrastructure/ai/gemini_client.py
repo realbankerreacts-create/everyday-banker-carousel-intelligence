@@ -9,9 +9,10 @@ rest of the application.
 from __future__ import annotations
 
 import json
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Callable, Sequence
+from typing import Any
 
 from google.genai import types
 
@@ -23,7 +24,6 @@ from instagram_organizer.infrastructure.ai.files_api import GeminiFilesApiClient
 from instagram_organizer.infrastructure.ai.payloads import PayloadPlan, build_inline_batches
 from instagram_organizer.infrastructure.ai.response_parser import parse_analysis_payload
 from instagram_organizer.infrastructure.ai.schema import analysis_response_schema
-
 from instagram_organizer.infrastructure.ai.transport import create_client, image_part
 
 ResponseParser = Callable[[str], AIAnalysis]

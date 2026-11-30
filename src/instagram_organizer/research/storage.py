@@ -18,6 +18,21 @@ CREATE TABLE IF NOT EXISTS scores (
     post_id TEXT PRIMARY KEY REFERENCES posts(post_id),
     record TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS analyses (
+    cache_key TEXT PRIMARY KEY, result TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS analysis_links (
+    post_id TEXT PRIMARY KEY REFERENCES posts(post_id),
+    cache_key TEXT NOT NULL REFERENCES analyses(cache_key),
+    model TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS ai_attempts (
+    id INTEGER PRIMARY KEY,
+    cache_key TEXT NOT NULL,
+    reserved_micro_usd INTEGER NOT NULL,
+    claimed_at INTEGER NOT NULL,
+    status TEXT NOT NULL
+);
 """
 
 

@@ -10,6 +10,7 @@ from PIL import Image
 def create_client(api_key: str) -> genai.Client:
     return genai.Client(
         api_key=api_key,
+        vertexai=False,
         http_options=types.HttpOptions(
             timeout=120_000, retry_options=types.HttpRetryOptions(attempts=1)
         ),
